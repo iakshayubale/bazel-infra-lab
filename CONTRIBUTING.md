@@ -253,10 +253,10 @@ This project uses GitHub Actions (see `.github/workflows/bazel-ci.yml`).
 
 ### What the CI does
 
-- Builds with remote caching (via bazel-remote)
-- Runs full test suite
-- Generates performance reports
-- Uploads artifacts
+- Runs on every pull request targeting `main`, and on pushes to `main`/`develop`
+- Builds and tests `//...` with Bazel (Bazelisk, version from the runner's default)
+- Uses the BuildBuddy cloud remote cache when the `BUILDBUDDY_API_KEY` repository secret is set; otherwise builds without a remote cache
+- Uploads test logs and a build profile as artifacts
 
 ### Running CI Locally
 
